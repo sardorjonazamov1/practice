@@ -16,6 +16,8 @@ git commit -m "update"
 git remote add origin http://github_address
 git push origin master
 git pull origin master
+
+git checkout master - ohirgi commitga qaytish
 ```
 
 ## Python Foundation:
