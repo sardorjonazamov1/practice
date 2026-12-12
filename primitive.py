@@ -10,3 +10,22 @@ print(f"the count: {count} and type: {count_type}")# format string
 result1 = count.bit_count() #method
 result2 = count.numerator #state
 print(result1, result2)
+
+print("===== string =====")
+# Methods: Upper(), lower(), title(), find(), replace()
+
+course = "AI Python Fullstack"
+result3 = type(course)
+print(f" The type of course: {result3}")
+
+resultTitle = course.title()
+print(f" Course title: {resultTitle}")
+
+resultUpper = course.upper()
+print(f" Course title in Uppers: {resultUpper}")
+
+resultReplace = course.replace("Fullstack", "Masterclass")
+print(f" The replacement is: {resultReplace}")
+print(course)
+
+print("===== boolean =====")
