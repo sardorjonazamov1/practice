@@ -40,3 +40,15 @@ print("result1:", result1)
 
 result2 = give_greet(name="John")
 print("result2:", result2)
+
+print('====== Scope ======')
+
+b = 100 # 3
+# Define
+def calculate(a, b): # 2
+    c = a * b # 1
+    print (f"the c value is:", c)
+
+
+# Call 
+calculate(80, 5)
