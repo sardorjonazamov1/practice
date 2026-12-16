@@ -25,3 +25,18 @@ greet("John")
 
 result = greeting("Justin")
 print("result:", result)
+
+
+
+print('====== Keyword vs Default Arguments ======')
+
+# Define
+def give_greet(name, age=23):
+    print("give_great ishga tushdi")
+    return f"Hi {name}, you are {age} years old!"
+
+result1 = give_greet(name="Max", age=28)
+print("result1:", result1)
+
+result2 = give_greet(name="John")
+print("result2:", result2)
