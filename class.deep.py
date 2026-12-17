@@ -37,8 +37,8 @@ class Account():
     @property  # getter method
     def holder(self):
         return self.__owner
-    
-    @holder.setter #setter
+
+    @holder.setter  # setter
     def holder(self, new_owner):
         print("holder name changing to:", new_owner)
         self.__owner = new_owner
@@ -66,16 +66,105 @@ try:
 except Exception as err:
     print("No target amount:", err)
 print("-"*20)
-# getter & setter
-account_owner = my_account.holder #state holatda qabul qilib oladi
-print("Owner:",account_owner)
 
+# getter & setter
+account_owner = my_account.holder  # state holatda qabul qilib oladi
+print("Owner:", account_owner)
 # my_account.change_owner("John")
 # print("my account holder:", my_account.holder)
 my_account.holder = "John"
 print("my account holder:", my_account.holder)
+
 print("-"*20)
 
-
 print("====== Inheritence ======")
+# Parent Class
+
+
+class Animal():
+    # state
+    
+    description = "The clas is parent for animals"
+
+    # constructor
+    def __init__(self, voice):
+        self._status = "Animal is alive!"
+        self.voice = voice
+
+    # method
+    def make_voice(self):
+        print(f"The animal can make voice: {self.voice}")
+# Parent childga ozining propertylarini otkazish uchun majburiyat qoyadi
+# Child Class
+
+
+class Dog(Animal):
+    # state
+    # constructor
+    def __init__(self, name, sound, voice):
+        self.name = name
+        self.sound = sound
+        super().__init__(voice)
+
+    # method
+    def intoduce(self):
+        print(f"{self.name} says {self.sound}-{self.sound}")
+
+    def protect(self):
+        print("Yes, I can protect you!")
+
+
+class Cat(Animal):
+    # state
+    # constructor
+    def __init__(self, name, sound, voice):
+        self.name = name
+        self.sound = sound
+        super().__init__(voice)
+
+    # method
+    def intoduce(self):
+        print(f"{self.name} says {self.sound}-{self.sound}")
+
+    def play(self):
+        print("Yes, I can play with you, but only when I want to!")
+
+
+class Fish(Animal):
+    # state
+    # constructor
+    def __init__(self, name, sound, voice):
+        self.name = name
+        self.sound = sound
+        super().__init__(voice)
+
+    # method
+    def intoduce(self):
+        print(f"{self.name} says {self.sound}-{self.sound}")
+
+    def swim(self):
+        print("Yes I can swim!")
+
+
+dog = Dog("Rex", "WOW", True)
+cat = Cat("Tom", "Meow", True)
+fish = Fish("Nemo", "ZzZ", False)
+
+dog.intoduce()
+cat.intoduce()
+fish.intoduce()
+
+print("--------------------")
+dog.make_voice()
+cat.make_voice()
+fish.make_voice()
+
+print("--------------------")
+
+print(Animal.description)
+print(Cat.description)
+print(fish.voice)
+print(dog._status)
+
+
 print("====== Polymorphism ======")
