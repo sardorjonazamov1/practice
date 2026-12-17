@@ -83,7 +83,7 @@ print("====== Inheritence ======")
 
 class Animal():
     # state
-    
+
     description = "The clas is parent for animals"
 
     # constructor
@@ -109,6 +109,9 @@ class Dog(Animal):
     # method
     def intoduce(self):
         print(f"{self.name} says {self.sound}-{self.sound}")
+
+    def make_voice(self):
+        print(f"The {self.name} can make voice: {self.voice}")
 
     def protect(self):
         print("Yes, I can protect you!")
@@ -168,3 +171,18 @@ print(dog._status)
 
 
 print("====== Polymorphism ======")
+# bir xil methodning parent va child class larda turli shakllari bolishi
+# fish > Fish > Animal > Object
+dog.make_voice()
+fish.make_voice()
+a = isinstance(fish, Fish) #bu obyekt shu klassga (yoki uning voris klassiga) tegishlimi?
+print(a)
+b = isinstance(fish, Animal)  # Fish - false berdi
+print(b)
+c = isinstance(fish, object)
+print(c)
+# Pythonda hamma variable lar hosil bolgan classlar by default object(dan)ga extend bolgan ekan
+
+data1 = issubclass(Fish, Animal) #Klass1 Klass2 dan meros olganmi?
+data2 = issubclass(Animal, object)
+print("Data:", data1, data2)
