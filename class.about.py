@@ -25,6 +25,7 @@ class Person():
 
     def sayAge(self):
         print(f"Hi I am {self.name}, and I am {self.age}.")
+
     @classmethod
     def explain(cls):
         print("Class: static method property executed!")
@@ -43,9 +44,52 @@ Person2.sayAge()
 
 print('====== Static properties ======')
 
-#static state
+# static state
 new_message = Person.message
 print("New message:", new_message)
 
-#static method
+# static method
 Person.explain()
+
+print('====== Special/Magic Methods ======')
+
+# PYTHON'S MOST COMMON SPECIAL METHODS
+# __init__, __new__, __str__, __call__, __getitem__, __eq__, __len__, ...
+
+
+class Car():
+    description = "This class makes cars"
+
+    def __new__(cls, *args):
+        print("* __new__ *")
+        return super().__new__(cls)
+
+    def __init__(self, name, year):
+        self.name = name
+        self.year = year
+
+    def start_enjine(self):
+        print(f" The {self.name} started engine!")
+
+    def stop_enjine(self):
+        print(f" The {self.name} stopped engine!")
+
+    def __str__(self):
+        return f"The {self.name} was produced in {self.year}!"
+
+    def __call__(self, *args, **kwds):
+        print("the objec id called like a function")
+        return True
+
+
+my_car = Car("Ford Mustang GTD", 2025)
+my_car.start_enjine()
+my_car.stop_enjine()
+
+print("--------------")
+yourCar = Car("Toyota Supra GR", 2015)
+print(yourCar)
+
+print("--------------")
+response = yourCar()  # look like function
+print("Response:", response)
