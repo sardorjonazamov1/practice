@@ -46,7 +46,6 @@ class Account():
     def change_owner(self, new_owner):
         self.__owner = new_owner
 
-
 my_account = Account("Shawn", 1000)
 my_account.get_balance()
 print("-"*10)
@@ -129,7 +128,7 @@ class Cat(Animal):
     def intoduce(self):
         print(f"{self.name} says {self.sound}-{self.sound}")
 
-    def play(self):
+    def play(self): # cls
         print("Yes, I can play with you, but only when I want to!")
 
 
